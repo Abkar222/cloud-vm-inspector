@@ -19,8 +19,9 @@ udhcpc -i eth0 -n
 for repo in main community; do
     echo https://dl-cdn.alpinelinux.org/alpine/v3.22/$repo >> /etc/apk/repositories
 done
+mount -o remount,size=320M /
 apk add --no-cache git openjdk17-jdk
-git clone https://github.com/ABKAR2/cloud-vm-inspector.git
+git clone https://github.com/Abkar222/cloud-vm-inspector.git
 cd cloud-vm-inspector
 git rev-parse HEAD
 java -version
@@ -34,7 +35,7 @@ Use an authorized Linux instance. Restrict SSH to your own source address and ve
 
 ```sh
 sudo dnf install -y git java-17-amazon-corretto-devel
-git clone https://github.com/ABKAR2/cloud-vm-inspector.git
+git clone https://github.com/Abkar222/cloud-vm-inspector.git
 cd cloud-vm-inspector
 git rev-parse HEAD
 java -version
