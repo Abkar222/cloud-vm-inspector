@@ -14,6 +14,7 @@ Boot Alpine Linux 3.22 in VirtualBox with NAT networking. Log in as root on a fr
 
 ```sh
 hostname ceng459-local
+echo 127.0.1.1 ceng459-local >> /etc/hosts
 ip link set eth0 up
 udhcpc -i eth0 -n
 for repo in main community; do
@@ -48,6 +49,8 @@ java Main AWS_EC2
 Compare the full commit IDs and check for `Application execution: SUCCESS` and exit code 0 on each VM. The reported heap limit belongs to the JVM. The disk figure is usable space on the filesystem containing the working directory. Hostname and filesystem information may be unavailable.
 
 On Windows 10 with JDK 27.0.1.0.3, `javac -J-Xmx64m --release 17 Main.java` compiled successfully. The `java -Xmx32m Main WINDOWS_DEV` run returned 0 and the missing-label test returned 2.
+
+On 30 December 2026, VirtualBox with Alpine Linux 3.22, Git 2.49.1 and OpenJDK 17.0.19 cloned commit `212d2c9d1542f4980a43853eacdd865cbd95ddf1`. Compilation succeeded and the LOCAL_VM run returned 0. The JVM reported one processor and a maximum heap of 121.8 MiB.
 
 ## Cleanup
 
